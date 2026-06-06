@@ -1,0 +1,982 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Plus Jakarta Sans", "Inter", "Segoe UI", sans-serif;
+    background: #f4f7fb;
+    color: #172033;
+    margin: 0;
+    padding: 0;
+}
+
+img,
+video,
+svg {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+p {
+    color: #526070;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+    font-family: "Inter", "Plus Jakarta Sans", "Segoe UI", sans-serif;
+    color: #102a56;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    margin-top: 14px;
+    color: #334155;
+    font-weight: 700;
+}
+
+input,
+select,
+textarea,
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font: inherit;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+button,
+.primary-action,
+.button-link,
+.nav-button {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+button:hover,
+.primary-action:hover,
+.button-link:hover,
+.nav-button:hover {
+    background: #1d4ed8;
+    color: #fff;
+}
+
+.container {
+    width: 460px;
+    max-width: calc(100% - 32px);
+    margin: 50px auto;
+    background: #fff;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+}
+
+.form-container {
+    width: 560px;
+}
+
+.success,
+.error,
+.notice {
+    padding: 12px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.notice,
+.score-box {
+    background: #eff6ff;
+    color: #1e3a8a;
+}
+
+.text-link {
+    display: inline-block;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+.site-header {
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 18px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    color: #102a56;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.site-header nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.site-header nav a {
+    color: #334155;
+    font-weight: 700;
+}
+
+.site-header .nav-button {
+    color: #fff;
+    padding: 10px 14px;
+}
+
+.hero-section {
+    width: min(1180px, calc(100% - 32px));
+    margin: 24px auto 0;
+    min-height: 560px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+    gap: 44px;
+    align-items: center;
+}
+
+.hero-copy h1 {
+    font-size: 64px;
+    line-height: 1;
+    margin-bottom: 18px;
+}
+
+.hero-copy p {
+    font-size: 19px;
+    max-width: 680px;
+}
+
+/* Allow mockup to overflow container and appear as part of background */
+.hero-section .relative {
+    overflow: visible;
+}
+
+/* Ensure container is positioned for absolute mockup placement */
+.hero-section .max-w-container-max {
+    position: relative;
+}
+
+/* Keep hero text/content above the mockup */
+.hero-section .z-10 {
+    position: relative;
+    z-index: 30;
+}
+
+/* Make the mockup image larger and push it behind content */
+.hero-mockup {
+    position: fixed;
+    right: 6%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 62vw;
+    max-width: 960px;
+    box-shadow: 0 60px 140px rgba(2,6,23,0.06);
+    border-radius: 20px;
+    opacity: 0.42;
+    filter: blur(2px) saturate(0.95) brightness(0.98);
+    z-index: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+@media (max-width: 900px) {
+    .hero-mockup {
+        display: none;
+    }
+    .hero-section {
+        padding-bottom: 24px;
+    }
+}
+
+.eyebrow {
+    display: inline-block;
+    color: #0f766e;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0;
+    margin-bottom: 10px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+.primary-action,
+.secondary-action,
+.button-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 16px;
+    min-height: 44px;
+}
+
+.secondary-action {
+    color: #102a56;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    font-weight: 700;
+}
+
+.hero-panel {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+}
+
+.panel-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+    color: #526070;
+}
+
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.metric-grid div,
+.insight-box,
+.info-card,
+.card,
+.form-row {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.metric-grid div {
+    padding: 16px;
+}
+
+.metric-grid span,
+.inline-stats span {
+    display: block;
+    color: #526070;
+    font-size: 14px;
+}
+
+.metric-grid strong {
+    display: block;
+    margin-top: 8px;
+    color: #2563eb;
+    font-size: 34px;
+}
+
+.insight-box {
+    margin-top: 14px;
+    padding: 16px;
+    background: #f8fafc;
+}
+
+.content-band {
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 58px 0;
+}
+
+.muted-band {
+    width: 100%;
+    max-width: none;
+    background: #eaf2fb;
+    padding-left: max(16px, calc((100% - 1180px) / 2));
+    padding-right: max(16px, calc((100% - 1180px) / 2));
+}
+
+.section-heading {
+    max-width: 760px;
+    margin-bottom: 24px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    margin-bottom: 0;
+}
+
+.section-heading.compact h2 {
+    font-size: 26px;
+}
+
+.info-grid {
+    display: grid;
+    gap: 16px;
+}
+
+.info-grid.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.info-grid.four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.info-card {
+    padding: 20px;
+}
+
+.wide-card {
+    grid-column: 1 / -1;
+}
+
+.workflow {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.workflow div {
+    background: #fff;
+    border: 1px solid #dbe6f1;
+    border-radius: 8px;
+    padding: 18px;
+}
+
+.workflow strong {
+    display: block;
+    color: #2563eb;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.workflow span {
+    display: block;
+    color: #334155;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.dashboard {
+    width: min(1240px, calc(100% - 32px));
+    margin: 30px auto;
+    background: #fff;
+    padding: 26px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+}
+
+.dashboard-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.logout {
+    display: inline-flex;
+    width: auto;
+    margin-top: 0;
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.card {
+    padding: 18px;
+    background: #f8fafc;
+}
+
+.card h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 32px;
+    font-weight: 800;
+    color: #2563eb;
+    margin: 0;
+}
+
+.dashboard-section {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 28px;
+    margin-top: 28px;
+}
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    gap: 12px;
+    align-items: start;
+}
+
+.admin-form-grid textarea {
+    grid-column: 1 / -1;
+}
+
+.admin-form-grid button {
+    grid-column: 1 / -1;
+    max-width: 220px;
+}
+
+.form-list {
+    display: grid;
+    gap: 16px;
+}
+
+.form-row {
+    padding: 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 150px;
+    gap: 16px;
+    align-items: start;
+}
+
+.row-title-line {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.row-title-line h3 {
+    margin-bottom: 0;
+}
+
+.status-pill {
+    display: inline-flex;
+    padding: 5px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.status-pill.active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-pill.closed {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.link-box {
+    margin: 12px 0;
+    padding: 10px;
+    background: #f1f5f9;
+    color: #0f172a;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+}
+
+.inline-stats {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.form-row-actions {
+    display: grid;
+    gap: 10px;
+}
+
+.form-row-actions form,
+.feedback-form {
+    margin: 0;
+}
+
+.feedback-form {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 160px;
+    gap: 12px;
+    align-items: start;
+}
+
+.feedback-form textarea,
+.feedback-form button {
+    margin-top: 0;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    margin-bottom: 24px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border: 1px solid #dbe3ef;
+    padding: 10px;
+    font-size: 14px;
+    vertical-align: top;
+}
+
+th {
+    background: #2563eb;
+    color: #fff;
+    text-align: left;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.nav-links a {
+    display: inline-block;
+    margin-top: 0;
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.heat-row {
+    display: grid;
+    grid-template-columns: 110px 1fr 40px;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.heat-row.wide {
+    grid-template-columns: 180px 1fr 60px;
+}
+
+.heat-label {
+    font-weight: 700;
+    color: #334155;
+}
+
+.heat-track {
+    height: 18px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.heat-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #22c55e, #f59e0b, #ef4444);
+}
+
+.heat-count {
+    font-weight: 700;
+    color: #1e3a8a;
+}
+
+.radio-option {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.radio-option input {
+    width: auto;
+    margin-top: 2px;
+}
+
+.filter-form {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) 160px;
+    gap: 12px;
+    align-items: end;
+    margin: 20px 0;
+}
+
+@media (max-width: 900px) {
+    .site-header,
+    .dashboard-header {
+        display: block;
+    }
+
+    .site-header nav,
+    .header-actions {
+        margin-top: 14px;
+    }
+
+    .hero-section,
+    .info-grid.three,
+    .info-grid.four,
+    .workflow,
+    .cards,
+    .admin-form-grid,
+    .form-row,
+    .feedback-form,
+    .filter-form {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-copy h1 {
+        font-size: 44px;
+    }
+
+    .hero-section {
+        min-height: auto;
+        padding-bottom: 36px;
+    }
+
+    .admin-form-grid button {
+        max-width: none;
+    }
+
+    .heat-row,
+    .heat-row.wide {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    body {
+        font-size: 15px;
+    }
+
+    .container,
+    .dashboard {
+        width: calc(100% - 24px);
+        margin: 18px auto;
+        padding: 20px 16px;
+        border-radius: 14px;
+    }
+
+    .site-header,
+    .content-band,
+    .hero-section {
+        width: calc(100% - 24px);
+    }
+
+    .hero-copy h1 {
+        font-size: 38px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .primary-action,
+    .secondary-action,
+    .button-link,
+    .nav-button,
+    button {
+        width: 100%;
+    }
+
+    .site-header nav {
+        gap: 10px;
+    }
+}
+
+/* Small visual improvements */
+.site-header {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 8px 30px rgba(13, 27, 50, 0.06);
+    border-radius: 12px;
+}
+.brand img {
+    height: 40px;
+    width: 40px;
+    border-radius: 10px;
+    object-fit: cover;
+    box-shadow: 0 6px 18px rgba(2,6,23,0.08);
+}
+.primary-action {
+    background: linear-gradient(90deg, #0071ff 0%, #004ac6 100%);
+    border: none;
+    box-shadow: 0 6px 18px rgba(2,6,23,0.08);
+}
+.primary-action:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(2,6,23,0.12);
+}
+.card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* CTA primary button improvements */
+.cta-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 160px;
+    height: 48px;
+    padding: 0 22px;
+    gap: 10px;
+    text-align: center;
+    line-height: 1;
+    vertical-align: middle;
+    font-weight: 700;
+}
+.cta-primary .material-symbols-outlined {
+    margin-right: 6px;
+    display: inline-flex;
+    align-items: center;
+}
+.cta-primary > * {
+    margin: 0;
+}
+
+/* Stronger enforcement for CTA centering to override utility classes */
+a.cta-primary, a.cta-primary:visited {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 48px !important;
+    padding: 0 22px !important;
+}
+
+/* Secondary CTA should match primary size */
+a.cta-secondary, a.cta-secondary:visited {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 48px !important;
+    padding: 0 22px !important;
+    min-width: 220px;
+}
+
+/* CTA width parity: primary is shorter, secondary stays larger */
+a.cta-primary { min-width: 140px; }
+a.cta-secondary { min-width: 220px; }
+
+/* Slightly larger hero copy spacing for visual balance */
+.hero-copy p {
+    max-width: 720px;
+}
+
+/* Footer styles */
+.footer-contact a {
+    color: #004ac6;
+    font-weight: 700;
+    text-decoration: none;
+}
+.footer-contact a:hover {
+    text-decoration: underline;
+}
+.bg-surface-container-lowest {
+    background: linear-gradient(180deg, #ffffff 0%, #f6f9ff 100%);
+}
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+}
+
+/* Pricing grid and card styles */
+.pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: start;
+}
+.pricing-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 28px;
+    border: 1px solid #e6eefc;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 420px;
+    box-shadow: 0 12px 40px rgba(18,28,42,0.06);
+    position: relative;
+}
+.pricing-card h4 {
+    margin-bottom: 8px;
+}
+.pricing-card .text-display-lg {
+    font-size: 40px;
+    font-weight: 800;
+}
+.popular-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: #cbedff;
+    color: #003a66;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+@media (min-width: 900px) {
+    .pricing-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    /* Stronger layout rule for container using both classes to avoid overrides */
+    .max-w-container-max.pricing-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(300px, 360px)) !important;
+        justify-content: center !important;
+        gap: 28px !important;
+        align-items: start !important;
+    }
+    .max-w-container-max.pricing-grid .pricing-card {
+        width: 100% !important;
+        max-width: 360px !important;
+        margin: 0 auto !important;
+    }
+}
+
+/* Polished pricing visuals to match reference */
+.pricing-card {
+    padding: 32px;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: stretch;
+}
+
+.pricing-card .text-display-lg {
+    font-size: 48px;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: inherit;
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 8px;
+}
+.pricing-card .text-display-lg .text-body-md,
+.pricing-card .text-display-lg span {
+    font-size: 16px;
+    font-weight: 700;
+    opacity: 0.85;
+}
+
+/* Popular (highlighted) card look */
+.pricing-card.bg-primary-container {
+    background: linear-gradient(180deg, #f6f4ff 0%, #eef6ff 100%);
+    border: 1px solid rgba(99, 102, 241, 0.18);
+    box-shadow: 0 18px 50px rgba(99,102,241,0.08);
+    transform: translateY(-4px);
+}
+.pricing-card.bg-primary-container .popular-badge {
+    background: #5b46f6;
+    color: #ffffff;
+    box-shadow: 0 8px 30px rgba(91,70,246,0.12);
+}
+
+/* Buttons inside cards */
+.pricing-card > a,
+.pricing-card a.block {
+    margin-top: 8px;
+}
+.pricing-card a.block.w-full.py-3 {
+    display: inline-block;
+    text-align: center;
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-weight: 800;
+}
+.pricing-card a[href$="login.php"],
+.pricing-card a[href$="contact.php"] {
+    background: #0b1220;
+    color: #ffffff;
+    border: none;
+}
+.pricing-card a.block.border.border-primary.text-primary {
+    background: transparent;
+    border: 2px solid #e6eefc;
+    color: #0b1220;
+}
+
+/* Feature list styling */
+.pricing-card ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.pricing-card ul li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    color: #334155;
+    font-weight: 600;
+}
+.pricing-card ul li .material-symbols-outlined {
+    color: #6b7280;
+    font-size: 18px;
+    min-width: 20px;
+}
+
+/* Make cards equal height on desktop */
+@media (min-width: 900px) {
+    .pricing-grid { align-items: start; }
+    .pricing-card { min-height: 460px; }
+}
+
+/* Subtle hover lift for cards */
+.pricing-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 26px 60px rgba(15, 23, 42, 0.12);
+}
